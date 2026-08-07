@@ -5,6 +5,7 @@ A narrow, demo-able multi-agent pipeline: **Research → Summarize → Save note
 Three small agents, two real tools, one orchestrator. No LangChain — just the
 Anthropic SDK and ~50 lines of tool-calling loop, so every part of the system
 is something you can explain line-by-line.
+Live at: https://agent-orchestration-system.onrender.com
 
 ## Architecture
 
@@ -49,11 +50,8 @@ agent-orchestration-system/
 
 ```bash
 cd agent-orchestration-system
-python3 -m venv venv && source venv/bin/activate     # optional but recommended
+python -m venv venv && venv/Script/activate    
 pip install -r requirements.txt
-cp .env.example .env
-# edit .env and set GEMINI_API_KEY=...
-# get a free key at https://aistudio.google.com/apikey
 ```
 
 This project runs on **Gemini** (`google-genai` SDK), using manual/explicit
@@ -71,8 +69,7 @@ October 16, 2026.
 ## Run it
 
 ```bash
-python3 main.py "recent progress in solid-state batteries"
-# or just: python3 main.py   (it will prompt you for a topic)
+python main.py "recent progress in solid-state batteries"
 ```
 
 You'll see each agent's tool calls printed live, then a saved note under
@@ -156,12 +153,9 @@ same `Orchestrator` — the web layer just adds a FastAPI wrapper and a
 one-page frontend that streams each agent's progress live.
 
 ```bash
-pip install -r requirements.txt      # now includes fastapi + uvicorn
+pip install -r requirements.txt     
 uvicorn web.app:app --reload
 ```
-
-Open `http://127.0.0.1:8000`, type a topic, hit **Run**. You'll see each
-stage (`ResearchAgent -> SummarizerAgent`, etc.) stream in as it completes.
 
 ## Deploying the web app
 
@@ -176,7 +170,7 @@ Render, Railway, Fly.io, or a plain VM. Render is the easiest for a demo
    - **Start command:** `uvicorn web.app:app --host 0.0.0.0 --port $PORT`
 3. In the service's **Environment** tab, add `GEMINI_API_KEY` with your real
    key. Never commit `.env` or put the key directly in `render.yaml`.
-4. Deploy. Render gives you a public `https://your-app.onrender.com` URL.
+4. Deploy. Render gives you a public `https://agent-orchestration-system.onrender.com` URL.
 
 The same `Procfile` also works as-is on Railway or Heroku-style platforms —
 just set `GEMINI_API_KEY` in that platform's dashboard the same way.
